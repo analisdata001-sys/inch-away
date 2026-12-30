@@ -103,7 +103,8 @@
   background: radial-gradient(ellipse at center, #f7f3e9, #ccd2cb);
   pointer-events: none;
 }
-.model-list strong { display: block; font-size: 15px; font-weight: 550; margin-bottom: 5px; }
+.model-list span { flex: 1; min-width: 0; }
+.model-list strong { display: block; font-size: 15px; font-weight: 550; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .model-list small, .model-list em { font-size: 12px; color: var(--muted); font-style: normal; }
 .model-list em { margin-left: auto; }
 .model-list .adjusted strong::after { content: ' •'; color: var(--gold); }
@@ -160,7 +161,7 @@
 }
 #model-editor h3 { font-weight: 600; font-size: 17px; }
 #model-editor p { color: var(--muted); font-size: 12px; margin: 2px 0 14px; }
-#model-editor label { display: grid; align-items: center; grid-template-columns: 75px 1fr 55px; gap: 6px; font-size: 13px; min-height: 39px; }
+#model-editor label { display: grid; align-items: center; grid-template-columns: 92px 1fr 50px; gap: 6px; font-size: 13px; min-height: 39px; }
 #model-editor output { text-align: right; color: var(--gold); font-size: 12px; }
 #model-editor input { width: 100%; min-width: 0; accent-color: var(--gold); cursor: pointer; }
 #model-editor button { height: 35px; padding: 0 10px; border-radius: 10px; font-size: 13px; }
@@ -233,11 +234,11 @@
 .model-desk.no-results > * { visibility: hidden; }
 .model-desk.no-results { position: relative; }
 .model-desk.no-results::after {
-  content: '没有匹配的模型'; position: absolute; inset: 0;
+  content: 'Tidak ada model yang cocok'; position: absolute; inset: 0;
   display: grid; place-items: center; color: var(--muted);
 }
 @media (min-width:681px) and (max-width:1049px), (max-height:520px) and (max-width:1049px) {
   #model-editor { left: env(safe-area-inset-left); right: auto; width: var(--shelf); padding: 8px 10px; }
-  #model-editor label { grid-template-columns: 60px 1fr 50px; min-height: 32px; font-size: 12px; gap: 3px; }
+  #model-editor label { grid-template-columns: 82px 1fr 46px; min-height: 32px; font-size: 12px; gap: 3px; }
   #model-editor button { font-size: 12px; padding: 0 6px; }
 }

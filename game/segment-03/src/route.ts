@@ -16,7 +16,7 @@ export const stationTurn = 868;
 export const colS = 1054;
 export const bay = { x: 34, z: -1401, rx: 78, rz: 85, y: 29.4 };
 export const exitZ = -1348;
-export const destination = '云瀑湾';
+export const destination = 'Teluk Air Terjun Awan';
 const bendX = 106;
 // The winter road outlasts the summit. The leeward forest holds its snow
 // as the route bends down towards the warmer, sheltered valley.

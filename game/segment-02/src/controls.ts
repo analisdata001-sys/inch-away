@@ -1,4 +1,5 @@
 import { destination } from '../../segment-03/src/route.ts';
+import { label } from '../../shared/indonesian.ts';
 import { drivingFrames, motionFps } from '../../shared/frames.ts';
 import { audioSystem } from './sound.ts';
 import { bindOrbit } from '../../shared/orbit-input.ts';
@@ -102,7 +103,7 @@ export function controls(el, compose, capture, obstacles, route) {
   function indicate(r) {
     wheel.querySelector('svg').style.transform = 'rotate(' + -r.steer * 238 + 'deg)';
     const deg = Math.round((Math.abs(r.steer) * 180) / Math.PI);
-    wheel.querySelector('span').textContent = (deg ? (r.steer > 0 ? '左' : '右') : '') + deg + '°';
+    wheel.querySelector('span').textContent = deg ? (r.steer > 0 ? 'Kiri ' : 'Kanan ') + deg + '°' : '0°';
   }
   function reset() {
     Object.assign(state, { spin: 0, lift: 0, zoom: 1 });
@@ -166,12 +167,12 @@ export function controls(el, compose, capture, obstacles, route) {
       if (r.blocked === '路段终点' && r.z < r.limit + 0.001) {
         hint(
           !stationPreview
-            ? '抵达' + (itinerary?.last.to ?? destination) + ' · 拖动画面向四周看'
+            ? 'Tiba di ' + label(itinerary?.last.to ?? destination) + ' · seret layar untuk melihat sekeliling'
             : preview
-              ? '已抵达' + destination
-              : '沿山脊向右上坡 · 点击前往风雪垭口',
+              ? 'Tiba di ' + label(destination)
+              : 'Ikuti punggung bukit ke kanan atas · klik untuk menuju Celah Badai Salju',
         );
-      } else hint('遇到' + r.blocked + (reverse ? '，向前驶离' : '，请倒车驶离'));
+      } else hint('Terhalang: ' + label(r.blocked) + (reverse ? ' · maju untuk menjauh' : ' · mundur untuk menjauh'));
     }
     if (route && previousZ > startZ && r.z <= startZ && Math.abs(r.x - episode1Handoff.x) < 3.6) {
       try {
@@ -179,7 +180,7 @@ export function controls(el, compose, capture, obstacles, route) {
       } catch {}
     }
     if (stationPreview && !preview && atStation(r)) {
-      if (next.hidden) hint('抵达云脊气象小站 · 右侧可停车');
+      if (next.hidden) hint('Tiba di Stasiun Cuaca Punggung Awan · parkir di sisi kanan');
       next.hidden = false;
       if (!r.speed && (savedPose?.x !== r.x || savedPose?.z !== r.z || savedPose?.yaw !== r.yaw)) {
         saveArrival(r);
@@ -211,7 +212,7 @@ export function controls(el, compose, capture, obstacles, route) {
     ride.blocked = null;
     ride.brake = false;
     next.hidden = true;
-    hint('第三程 · 向右爬升，越过风雪垭口');
+    hint('Rute ketiga · mendaki ke kanan, menyeberangi Celah Badai Salju');
     compose(state);
   };
 

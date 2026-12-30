@@ -6,14 +6,14 @@ export function segmentMenu(reviewRoad = null, library = null) {
   const trigger = document.createElement('button');
   trigger.id = 'choose-segment';
   trigger.className = 'glass';
-  trigger.title = '选择路段 (L)';
+  trigger.title = 'Pilih rute (L)';
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.setAttribute('aria-controls', 'segments');
   trigger.innerHTML = `
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/>
       <path d="M7.5 18H17a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9.5"/>
-    </svg>选段<span></span>`;
+    </svg>Rute<span></span>`;
   const label = trigger.querySelector('span');
   const hud = document.querySelector('#hud');
   if (library) {
@@ -28,16 +28,16 @@ export function segmentMenu(reviewRoad = null, library = null) {
   dialog.setAttribute('aria-describedby', 'segment-note');
   dialog.innerHTML = `
     <header>
-      <h2 id="segment-heading">选择路段</h2>
-      <button aria-label="关闭，留在原地" autofocus>
+      <h2 id="segment-heading">Pilih Rute</h2>
+      <button aria-label="Tutup, tetap di tempat" autofocus>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
       </button>
     </header>
-    <p id="segment-note">驶入金色传送门前往下一程，倒车穿门可返回。</p>
+    <p id="segment-note">Masuk ke gerbang emas untuk lanjut ke rute berikutnya; mundur melewati gerbang untuk kembali.</p>
     <div class="segment-scroll">
       <div class="segment-list"></div>
-      <section class="portal-list" aria-label="直达传送门">
-        <h3>直达传送门</h3>
+      <section class="portal-list" aria-label="Gerbang pintas">
+        <h3>Gerbang Pintas</h3>
       </section>
     </div>`;
   document.body.append(dialog);
@@ -45,18 +45,18 @@ export function segmentMenu(reviewRoad = null, library = null) {
   const buttons = new Map();
   const lookouts = new Map();
   if (reviewRoad) {
-    dialog.querySelector('#segment-note').textContent = '选一个地点停车看山石，拖动画面可以环顾四周。';
+    dialog.querySelector('#segment-note').textContent = 'Pilih tempat untuk berhenti dan melihat bebatuan; seret layar untuk melihat sekeliling.';
     const section = document.createElement('section');
     section.className = 'portal-list';
-    section.innerHTML = '<h3>山石审样</h3>';
+    section.innerHTML = '<h3>Contoh Batuan</h3>';
     list.before(section);
     for (const [s, name] of [
-      [49, '桥边溪石'],
-      [677, '风机山脊'],
-      [1001, '雪口层岩'],
-      [1269, '红枫岩壁'],
-      [1344, '云瀑远山'],
-      [1456, '林下溪谷'],
+      [49, 'Batu Sungai Tepi Jembatan'],
+      [677, 'Punggung Bukit Kincir Angin'],
+      [1001, 'Batuan Berlapis Mulut Salju'],
+      [1269, 'Dinding Batu Maple Merah'],
+      [1344, 'Gunung Jauh di Balik Air Terjun Awan'],
+      [1456, 'Lembah Sungai di Bawah Rimba'],
     ] as const) {
       const button = document.createElement('button');
       const hash = '#rock-' + s;
@@ -102,7 +102,7 @@ export function segmentMenu(reviewRoad = null, library = null) {
       item.innerHTML = `
         <img alt="" loading="lazy" decoding="async"/>
         <span><strong></strong><small></small></span>
-        <em>当前</em>
+        <em>Saat ini</em>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
       item.querySelector('img').src = __JOURNEY_VIEWS__[id];
       item.querySelector('strong').textContent = id + '  ' + title;
@@ -113,7 +113,7 @@ export function segmentMenu(reviewRoad = null, library = null) {
       if (approach) {
         const button = document.createElement('button');
         button.dataset.portal = id;
-        button.setAttribute('aria-label', '直达' + to + '传送门');
+        button.setAttribute('aria-label', 'Gerbang pintas ke ' + to);
         button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 21a9 10 0 1 1 12 0M8 18a6 7 0 1 1 8 0"/>
           <path d="M12 8v6m-3-3h6"/>

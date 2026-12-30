@@ -91,15 +91,15 @@ const plantFile = (id) => {
   return 'meadow';
 };
 function category(name, file) {
-  if (file.includes('beetle') || name === '行李箱积雪') return '车辆';
+  if (file.includes('beetle') || name === '行李箱积雪') return 'Kendaraan';
   if (/甲壳虫|树屋$|邮局|气象小站|灯塔$|木桥|风车|发电机|传送门|螺拱|云上林岛|千灯古树|古树拱门/.test(name))
-    return '地标';
-  if (/鸥|蟹|螺壳|步足|海星|蝶|扇贝|月亮螺/.test(name)) return '动物与贝壳';
-  if (/岩|石|砾|山口|白礁|海玻璃|珊瑚|基岩/.test(name) && !name.includes('白沙')) return '山石';
-  if (/瀑|流|泉|水|湖|浅滩|地形|分水岭|白沙|潮池|岛屿|路面/.test(name)) return '地形与水域';
+    return 'Landmark';
+  if (/鸥|蟹|螺壳|步足|海星|蝶|扇贝|月亮螺/.test(name)) return 'Hewan & Kerang';
+  if (/岩|石|砾|山口|白礁|海玻璃|珊瑚|基岩/.test(name) && !name.includes('白沙')) return 'Batuan';
+  if (/瀑|流|泉|水|湖|浅滩|地形|分水岭|白沙|潮池|岛屿|路面/.test(name)) return 'Medan & Perairan';
   if (/牌|椅|围栏|栅栏|邮筒|路灯|木桩|护桩|气象观测台|风速计|风向|风机|玛尼堆|铃兰灯/.test(name))
-    return '设施';
-  return '草木与菌类';
+    return 'Fasilitas';
+  return 'Flora & Jamur';
 }
 // These are particle emitters, camera masks and dynamic screen-space traces.
 const effects = new Set([
@@ -216,7 +216,7 @@ export function collectModels(scene, roots, itinerary, maps) {
         id,
         name,
         segment,
-        source: file ? 'game/' + file : '未登记',
+        source: file ? 'game/' + file : 'Belum terdaftar',
         category: registry[modelId]?.category ?? category(name, file ?? ''),
         modelId,
         keywords: registry[modelId]?.keywords,
@@ -280,18 +280,18 @@ export function collectModels(scene, roots, itinerary, maps) {
     } else if ((!inside || alsoShow.has(o.name)) && standalone(o)) {
       const plant = o.userData.plant;
       const shape = plant ? plantPrototype(o.geometry) : o.geometry;
-      const label = { mature: '成株', young: '幼株', old: '老株' }[plant?.age] || '';
-      const title = name || '场景网格';
+      const label = { mature: 'Dewasa', young: 'Bibit', old: 'Tua' }[plant?.age] || '';
+      const title = name || 'Mesh Pemandangan';
       const near = o.userData.nearGeometry;
       const tile = o.userData.buildDetail;
-      if (near) add(segment, title, near, () => ({ parts: [single(o, near)] }), o.count, '近景');
+      if (near) add(segment, title, near, () => ({ parts: [single(o, near)] }), o.count, 'Dekat');
       add(
         segment,
         title,
         shape,
         () => ({ parts: [single(o, shape)] }),
         o.count ?? 1,
-        tile ? '远景 · Z ' + o.userData.centerZ : near ? '远景' : label,
+        tile ? 'Jauh · Z ' + o.userData.centerZ : near ? 'Jauh' : label,
         plant,
       );
       if (tile)
@@ -308,7 +308,7 @@ export function collectModels(scene, roots, itinerary, maps) {
             },
           }),
           1,
-          '近景 · Z ' + o.userData.centerZ,
+          'Dekat · Z ' + o.userData.centerZ,
         );
       if (name === '椰干') palms.set(o.instanceMatrix.array[14], o);
       if (name === '椰叶') {
@@ -335,7 +335,7 @@ export function collectModels(scene, roots, itinerary, maps) {
         },
       }),
       1,
-      '独立版 · 地块 ' + (i + 1),
+      'Versi Mandiri · Petak ' + (i + 1),
     );
   // Full-detail plants use the same seeded factories as the plant study.
   const paint = new MeshStandardMaterial({ vertexColors: true });
@@ -365,7 +365,7 @@ export function collectModels(scene, roots, itinerary, maps) {
           },
         }),
         1,
-        '图鉴精细版',
+        'Versi Detail Herbarium',
         { id },
       );
     }

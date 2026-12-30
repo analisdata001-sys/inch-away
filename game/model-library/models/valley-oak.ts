@@ -622,7 +622,7 @@ export function valleyOak(parent, oak, row, back, material, leaves, obstacles, f
     oak.full = g;
     return grove(parent, '千灯古树', g, material, [row]);
   }
-  const label = ['斜干', '曲干'][oak.type] + (back ? ' · 远景' : ' · 近景');
+  const label = ['Batang Miring', 'Batang Bengkok'][oak.type] + (back ? ' · Jauh' : ' · Dekat');
   const root = modelRoot('valley-oak', label);
   parent.add(root);
   const tree = grove(root, '连根主干', g, material, [row]);

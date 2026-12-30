@@ -31,7 +31,7 @@ const css = `
 #weather-options svg{width:22px;height:22px;color:#cedee3}
 #weather-options [aria-pressed=true]{background:#ffda81;color:#352611;font-weight:600}
 #weather-options [aria-pressed=true] svg{color:inherit}
-#weather-panel label{display:grid;grid-template-columns:58px auto 51px;align-items:center;gap:7px;font-size:13px;min-height:32px}
+#weather-panel label{display:grid;grid-template-columns:96px minmax(0,1fr) 46px;align-items:center;gap:7px;font-size:12.5px;line-height:1.15;min-height:32px}
 #weather-panel input{margin:0;min-width:0;width:100%;height:25px;accent-color:#ffda81;cursor:pointer;touch-action:none}
 #weather-panel output{color:#ffde96;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
 #weather-panel hr{border:0;border-top:1px solid #ffffff26;margin:9px 0}
@@ -47,12 +47,12 @@ const css = `
 export function weatherPanel(api, presets: Record<string, { name: string }>, ranges: Record<string, [string, number, number, string]>) {
   const root = document.createElement('div');
   root.id = 'weather';
-  root.innerHTML = `<style>${css}</style><button class="glass" id="weather-toggle" aria-expanded="false" title="天空与天气 (T)"></button>`;
+  root.innerHTML = `<style>${css}</style><button class="glass" id="weather-toggle" aria-expanded="false" title="Langit & Cuaca (T)"></button>`;
   const trigger = root.querySelector('button');
   let panel;
   const refresh = () => {
     const state = api.settings;
-    trigger.innerHTML = icon(state.preset) + '天气<span>' + state.name + '</span>' + icon('more');
+    trigger.innerHTML = icon(state.preset) + 'Cuaca<span>' + state.name + '</span>' + icon('more');
     if (!panel) return;
     for (const item of panel.querySelectorAll('[data-weather]'))
       item.setAttribute('aria-pressed', String(item.dataset.weather === state.preset));
@@ -66,9 +66,9 @@ export function weatherPanel(api, presets: Record<string, { name: string }>, ran
   function mount() {
     panel = document.createElement('section');
     panel.id = 'weather-panel';
-    panel.setAttribute('aria-label', '天空与光照');
+    panel.setAttribute('aria-label', 'Langit dan Pencahayaan');
     panel.innerHTML = `
-      <header><h2>天空与光照</h2><button id="weather-close" aria-label="关闭天气面板">${icon('close')}</button></header>
+      <header><h2>Langit &amp; Cahaya</h2><button id="weather-close" aria-label="Tutup panel cuaca">${icon('close')}</button></header>
       <div id="weather-options">${Object.entries(presets)
         .map(([key, p]) => `<button data-weather="${key}">${icon(key)}${p.name}</button>`)
         .join('')}</div>
@@ -78,7 +78,7 @@ export function weatherPanel(api, presets: Record<string, { name: string }>, ran
             `${key === 'elevation' ? '<hr>' : ''}<label>${label}<input aria-label="${label}" type="range" name="${key}" min="${min}" max="${max}"><output></output></label>`,
         )
         .join('')}
-      <footer><button id="weather-flash">${icon('flash')}手动闪电</button><button id="weather-reset">恢复默认</button></footer>`;
+      <footer><button id="weather-flash">${icon('flash')}Kilat Manual</button><button id="weather-reset">Kembalikan Default</button></footer>`;
     root.append(panel);
     panel.querySelector('#weather-close').onclick = () => toggle(false);
     panel.querySelector('#weather-flash').onclick = api.strike;

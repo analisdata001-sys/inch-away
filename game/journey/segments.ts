@@ -61,8 +61,8 @@ const coast = typeof __COAST__ === 'undefined' || __COAST__;
 export const segments: Segment[] = [
   {
     id: '01',
-    title: '林间小憩',
-    to: '林间邮局',
+    title: 'Istirahat di Rimba',
+    to: 'Kantor Pos Rimba',
     handoff: post,
     exitS: 126,
     lane: forestLane,
@@ -70,10 +70,10 @@ export const segments: Segment[] = [
   },
   {
     id: '02',
-    title: '穿林赴山脊',
-    to: '云脊气象站',
+    title: 'Menembus Rimba ke Punggung Bukit',
+    to: 'Stasiun Cuaca Punggung Awan',
     handoff: station,
-    from: '草甸林口',
+    from: 'Pintu Rimba Padang Rumput',
     entryS: 214,
     departureS: 222,
     exitS: 869,
@@ -85,11 +85,11 @@ export const segments: Segment[] = [
   },
   {
     id: '03',
-    title: '越过风雪垭口',
+    title: 'Menyeberangi Celah Badai Salju',
     weather: passWeather,
     to: destination,
     handoff: bay,
-    from: '雪林山道',
+    from: 'Jalan Gunung Hutan Salju',
     entryS: 944,
     departureS: 952,
     exitS: 1356,
@@ -99,11 +99,11 @@ export const segments: Segment[] = [
   },
   {
     id: '04',
-    title: '奇幻森林',
+    title: 'Hutan Ajaib',
     weather: { preset: 'fair', haze: 40 },
     to: groveEnd,
     handoff: tree,
-    from: '菌伞溪谷',
+    from: 'Lembah Sungai Jamur Payung',
     entryS: 1436,
     departureS: -groveStart.z,
     lane: groveLane,
@@ -156,7 +156,7 @@ export function createItinerary(entries: readonly Segment[]) {
       (previewEndZ != null && (!Number.isFinite(previewEndZ) || previewEndZ >= exitZ))
     )
       throw new Error('接点或终点无效，检查第 ' + id + ' 段');
-    return { from: '树屋', ...entry, hash: '#segment-' + id, start, exitZ, doors: [] };
+    return { from: 'Rumah Pohon', ...entry, hash: '#segment-' + id, start, exitZ, doors: [] };
   });
   const links: { forward: Door; reverse: Door; boundary: number }[] = [];
   const portals = new Map<string, Pose>();

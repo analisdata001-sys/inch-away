@@ -91,9 +91,9 @@ export function sand(x: number, z: number) {
 }
 export const coastSegment = {
   id: '05',
-  title: '珠光海岸',
-  from: '海螺拱门',
-  to: '潮汐灯塔',
+  title: 'Pantai Mutiara',
+  from: 'Gerbang Kerang Laut',
+  to: 'Mercusuar Pasang Surut',
   entryS: gate,
   departureS: 2008,
   weather: { preset: 'fair', cover: 44, azimuth: -48, elevation: 42, haze: 0, wind: 3 },

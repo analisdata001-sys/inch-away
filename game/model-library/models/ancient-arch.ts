@@ -102,7 +102,7 @@ function scar(wood, path, t, out, width, length) {
 
 export function ancientArch({ s, dir, span, rise, materials, obstacles, lights }) {
   setSeed(49117 + s * 53);
-  const node = modelRoot('ancient-arch', '溪谷 · ' + s);
+  const node = modelRoot('ancient-arch', 'Lembah · ' + s);
   const p = section(s);
   node.position.set(p.x, p.y, -s);
   const wood = new Timber(),

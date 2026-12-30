@@ -4,6 +4,7 @@ import { bindOrbit } from '../../shared/orbit-input.ts';
 import { height } from './ground.ts';
 import { exitZ, handoff, previewEndZ } from './route.ts';
 import { drive, startRide, blockedBy } from './drive.ts';
+import { label } from '../../shared/indonesian.ts';
 
 export function controls(el, compose, capture, obstacles) {
   const sound = audioSystem();
@@ -41,7 +42,7 @@ export function controls(el, compose, capture, obstacles) {
   function indicate(r) {
     wheel.querySelector('svg').style.transform = 'rotate(' + -r.steer * 238 + 'deg)';
     const deg = Math.round((Math.abs(r.steer) * 180) / Math.PI);
-    wheel.querySelector('span').textContent = (deg ? (r.steer > 0 ? '左' : '右') : '') + deg + '°';
+    wheel.querySelector('span').textContent = deg ? (r.steer > 0 ? 'Kiri ' : 'Kanan ') + deg + '°' : '0°';
   }
   function sequelStart() {
     try {
@@ -77,9 +78,9 @@ export function controls(el, compose, capture, obstacles) {
             localStorage.setItem(resumeKey, JSON.stringify({ x: r.x, z: exitZ, yaw: r.yaw }));
           } catch {}
           next.hidden = false;
-          hint('第一程结束 · 下一程从这里出发');
-        } else hint(preview ? '续行预览结束' : '到达林地边缘');
-      } else hint('遇到' + r.blocked + (reverse ? '，向前驶离' : '，请倒车驶离'));
+          hint('Rute pertama selesai · rute berikutnya dimulai dari sini');
+        } else hint(preview ? 'Akhir pratinjau lanjutan' : 'Tiba di tepi rimba');
+      } else hint('Terhalang: ' + label(r.blocked) + (reverse ? ' · maju untuk menjauh' : ' · mundur untuk menjauh'));
     }
     if (r.z > exitZ + 0.04) next.hidden = true;
     if ((turn || wasBlocked) && !r.blocked) notice.style.opacity = 0;
@@ -106,7 +107,7 @@ export function controls(el, compose, capture, obstacles) {
     ride.blocked = null;
     ride.brake = false;
     next.hidden = true;
-    hint('下一程预览 · 沿弯道继续前行');
+    hint('Pratinjau rute berikutnya · terus ikuti tikungan');
     compose(state);
   };
   for (const b of document.querySelectorAll<HTMLElement>('[data-action]')) {

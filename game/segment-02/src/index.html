@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-Hans"><head>
+<html lang="id"><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>一寸远方2 · 穿林赴山脊 · Three.js</title>
+<title>Inch Away 2 · Menembus Rimba ke Punggung Bukit · Three.js</title>
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -31,19 +31,19 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;strok
 @media(max-width:1000px),(pointer:coarse){#next{bottom:calc(max(5vh,env(safe-area-inset-bottom)) + 124px)}}
 </style></head>
 <body>
-<div id="loading">正在载入一寸远方2…</div>
+<div id="loading">Memuat Inch Away 2…</div>
 <div id="hud" hidden>
-  <button id="next" hidden>越过风雪垭口 →</button>
+  <button id="next" hidden>Menyeberangi Celah Badai Salju →</button>
   <div id="notice" class="glass" role="status"></div>
   <div class="controls">
     <div class="cluster">
-      <button class="glass" data-action="left" aria-label="左转"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke-width="2.5"/></svg></button>
-      <button id="steer" class="glass" title="摆正前轮 (C)" aria-label="摆正前轮"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.1"/><path d="M3 10q4-2.1 9-2.1T21 10M3 12q7 0 7 9m11-9q-7 0-7 9"/></svg><span>0°</span></button>
-      <button class="glass" data-action="right" aria-label="右转"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="2.5"/></svg></button>
+      <button class="glass" data-action="left" aria-label="Belok kiri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke-width="2.5"/></svg></button>
+      <button id="steer" class="glass" title="Luruskan roda depan (C)" aria-label="Luruskan roda depan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.1"/><path d="M3 10q4-2.1 9-2.1T21 10M3 12q7 0 7 9m11-9q-7 0-7 9"/></svg><span>0°</span></button>
+      <button class="glass" data-action="right" aria-label="Belok kanan"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="2.5"/></svg></button>
     </div>
     <div class="cluster">
-      <button class="glass" data-action="reverse">刹 / 倒</button>
-      <button class="glass" data-action="gas">油门</button>
+      <button class="glass" data-action="reverse">Rem / Mundur</button>
+      <button class="glass" data-action="gas">Gas</button>
     </div>
   </div>
 </div>

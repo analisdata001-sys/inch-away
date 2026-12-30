@@ -6,7 +6,7 @@ import { exitZ } from './path.ts';
 export { lane, exitZ };
 export const start = { x: lane(-1444), z: -1444, yaw: Math.atan(-section(1444).slope) };
 export const handoff = { x: lane(-1801), z: -1801, yaw: 0 };
-export const destination = '千灯古树';
+export const destination = 'Pohon Purba Seribu Lentera';
 export function width(s: number) {
   return 2.89 - 1.25 * smooth(1349, 1381, s) + 0.87 * smooth(1780, 1799, s);
 }

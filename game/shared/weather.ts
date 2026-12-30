@@ -8,23 +8,23 @@ import { skyUniforms as sky } from './sky.ts';
 
 // Percentages except for the solar angles (degrees) and wind (m/s).
 const presets = {
-  clear: { name: '晴空万里', cover: 0, haze: 0, wind: 2, elevation: 48 },
-  fair: { name: '晴间多云', cover: 43, haze: 0, wind: 4 },
-  cloudy: { name: '阴天', cover: 87, haze: 13, wind: 5 },
-  fog: { name: '山雾', cover: 75, haze: 93, wind: 1 },
-  rain: { name: '下雨', cover: 91, haze: 33, wind: 6, intensity: 66 },
-  snow: { name: '飘雪', cover: 82, haze: 48, wind: 3, intensity: 65 },
-  storm: { name: '雷雨', cover: 99, haze: 42, wind: 10, intensity: 88 },
-  sunset: { name: '晚霞', cover: 41, haze: 2, wind: 2, elevation: 9, azimuth: 16 },
+  clear: { name: 'Cerah', cover: 0, haze: 0, wind: 2, elevation: 48 },
+  fair: { name: 'Cerah Berawan', cover: 43, haze: 0, wind: 4 },
+  cloudy: { name: 'Mendung', cover: 87, haze: 13, wind: 5 },
+  fog: { name: 'Kabut Gunung', cover: 75, haze: 93, wind: 1 },
+  rain: { name: 'Hujan', cover: 91, haze: 33, wind: 6, intensity: 66 },
+  snow: { name: 'Hujan Salju', cover: 82, haze: 48, wind: 3, intensity: 65 },
+  storm: { name: 'Badai Petir', cover: 99, haze: 42, wind: 10, intensity: 88 },
+  sunset: { name: 'Senja', cover: 41, haze: 2, wind: 2, elevation: 9, azimuth: 16 },
 };
 const ranges: Record<string, [string, number, number, string]> = {
-  cover: ['云量', 0, 100, '%'],
-  intensity: ['降水', 0, 100, '%'],
-  wind: ['风速', 0, 16, ' m/s'],
-  haze: ['雾量', 0, 100, '%'],
-  elevation: ['太阳高度', 3, 85, '°'],
-  azimuth: ['太阳方位', -180, 180, '°'],
-  brightness: ['亮度', 35, 165, '%'],
+  cover: ['Tutupan Awan', 0, 100, '%'],
+  intensity: ['Intensitas', 0, 100, '%'],
+  wind: ['Kecepatan Angin', 0, 16, ' m/s'],
+  haze: ['Kabut', 0, 100, '%'],
+  elevation: ['Tinggi Matahari', 3, 85, '°'],
+  azimuth: ['Arah Matahari', -180, 180, '°'],
+  brightness: ['Kecerahan', 35, 165, '%'],
 };
 const fair = { preset: 'fair' };
 export interface WeatherSettings {

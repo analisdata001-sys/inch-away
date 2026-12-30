@@ -26,7 +26,7 @@ import { laneYaw, openness, startZ, overlookS, treelineGateS } from './route.ts'
 
 async function init() {
   const { scene, camera, renderer, el, capture, handheld, maps, mount } = await runtime(
-    __THIRD__ ? '一寸远方3' : '一寸远方2',
+    __THIRD__ ? 'Inch Away 3' : 'Inch Away 2',
   );
   const followSun = sunlight(scene, renderer, capture, handheld);
   const detail = terrainWindow();

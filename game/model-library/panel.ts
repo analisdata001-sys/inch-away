@@ -1,5 +1,6 @@
 import { metrics } from './catalog.ts';
 import { studio } from './viewer.ts';
+import { label } from '../shared/indonesian.ts';
 
 const paths = {
   cube: 'M12 2 3 7v10l9 5 9-5V7L12 2Zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5',
@@ -15,12 +16,12 @@ const paths = {
 };
 const icon = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + paths[name] + '"/></svg>';
 const ranges = [
-  ['x', '宽度 X', 25, 200],
-  ['y', '高度 Y', 25, 200],
-  ['z', '深度 Z', 25, 200],
-  ['light', '明度', 10, 200],
-  ['roughness', '粗糙度增量', -100, 100],
-  ['metalness', '金属度增量', -100, 100],
+  ['x', 'Lebar X', 25, 200],
+  ['y', 'Tinggi Y', 25, 200],
+  ['z', 'Kedalaman Z', 25, 200],
+  ['light', 'Kecerahan', 10, 200],
+  ['roughness', 'Kekasaran ±', -100, 100],
+  ['metalness', 'Metalik ±', -100, 100],
 ];
 const defaults = { x: 100, y: 100, z: 100, tint: '#ffffff', light: 100, roughness: 0, metalness: 0 };
 const storage = 'inch-away.model-library.v1';
@@ -40,66 +41,66 @@ function readSettings() {
   }
   return saved;
 }
-const amount = (n) => n.toLocaleString('zh-CN');
+const amount = (n) => n.toLocaleString('id-ID');
 function options(select, rows) {
   select.replaceChildren(...rows.map(([value, text]) => new Option(text, value)));
 }
 function layout(dialog) {
   dialog.innerHTML = `
-  <header><h2 id="library-heading">${icon('cube')}模型库 <small id="library-total"></small></h2>
-    <button id="library-back">${icon('back')}返回驾驶</button></header>
+  <header><h2 id="library-heading">${icon('cube')}Pustaka Model <small id="library-total"></small></h2>
+    <button id="library-back">${icon('back')}Kembali</button></header>
   <aside class="library-shelf">
-    <label class="model-search">${icon('search')}<input type="search" id="model-query" placeholder="搜索模型、路段或源码" aria-label="搜索模型"/></label>
-    <div class="model-filters"><select id="model-segment" aria-label="按路段筛选"></select>
-      <select id="model-category" aria-label="按类别筛选"></select></div>
-    <div class="model-list" aria-label="模型列表"></div>
-    <div class="no-models" hidden>没有匹配的模型<button>清空筛选</button></div>
+    <label class="model-search">${icon('search')}<input type="search" id="model-query" placeholder="Cari model, rute, atau kode sumber" aria-label="Cari model"/></label>
+    <div class="model-filters"><select id="model-segment" aria-label="Filter menurut rute"></select>
+      <select id="model-category" aria-label="Filter menurut kategori"></select></div>
+    <div class="model-list" aria-label="Daftar model"></div>
+    <div class="no-models" hidden>Tidak ada model yang cocok<button>Hapus filter</button></div>
   </aside>
   <main class="model-desk">
     <div class="model-heading"><div><small id="model-trail"></small><h3 id="model-title"></h3></div>
-      <div class="model-step"><button aria-label="上一个模型">${icon('prev')}</button><span></span>
-      <button aria-label="下一个模型">${icon('next')}</button></div>
+      <div class="model-step"><button aria-label="Model sebelumnya">${icon('prev')}</button><span></span>
+      <button aria-label="Model berikutnya">${icon('next')}</button></div>
     </div>
     <div class="model-stage">
-      <canvas id="model-preview" aria-label="三维模型，拖动旋转、双指或滚轮缩放"></canvas>
-      <div class="model-modes"><button data-mode="paint" aria-pressed="true">材质</button>
-        <button data-mode="clay" aria-pressed="false">白模</button><button data-mode="wire" aria-pressed="false">线框</button></div>
+      <canvas id="model-preview" aria-label="Model tiga dimensi; seret untuk memutar, cubit atau gulir untuk memperbesar"></canvas>
+      <div class="model-modes"><button data-mode="paint" aria-pressed="true">Material</button>
+        <button data-mode="clay" aria-pressed="false">Model Putih</button><button data-mode="wire" aria-pressed="false">Wireframe</button></div>
       <div class="model-camera">
-        <button id="model-spin" title="自动旋转" aria-label="自动旋转" aria-pressed="false">${icon('turn')}</button>
-        <button id="model-home" title="重置视角" aria-label="重置视角">${icon('reset')}</button>
+        <button id="model-spin" title="Putar otomatis" aria-label="Putar otomatis" aria-pressed="false">${icon('turn')}</button>
+        <button id="model-home" title="Atur ulang tampilan" aria-label="Atur ulang tampilan">${icon('reset')}</button>
       </div>
-      <div class="model-help">拖动旋转 · 滚轮或双指缩放 · 右键或双指平移</div>
-      <p id="model-error" hidden>三维预览未能加载，请关闭模型库后重试。</p>
+      <div class="model-help">Seret untuk memutar · gulir atau cubit untuk zoom · klik kanan atau dua jari untuk menggeser</div>
+      <p id="model-error" hidden>Pratinjau 3D gagal dimuat. Tutup pustaka model lalu coba lagi.</p>
     </div>
     <footer>
-      <div class="model-choice"><select id="model-version" aria-label="选择造型"></select>
-        <select id="model-part" aria-label="选择部件"></select>
-        <button id="model-edit" aria-expanded="false" aria-controls="model-editor">${icon('adjust')}调整</button>
+      <div class="model-choice"><select id="model-version" aria-label="Pilih bentuk"></select>
+        <select id="model-part" aria-label="Pilih bagian"></select>
+        <button id="model-edit" aria-expanded="false" aria-controls="model-editor">${icon('adjust')}Sesuaikan</button>
       </div>
       <dl class="model-stats"></dl>
-      <div class="model-source"><span>源码</span><code></code></div>
+      <div class="model-source"><span>Kode Sumber</span><code></code></div>
     </footer>
   </main>
-  <section id="model-editor" hidden aria-label="调整模型">
-    <div><h3>模型调整</h3><button aria-label="收起调整">${icon('close')}</button></div>
+  <section id="model-editor" hidden aria-label="Sesuaikan model">
+    <div><h3>Penyesuaian Model</h3><button aria-label="Tutup penyesuaian">${icon('close')}</button></div>
     <p id="edit-name"></p>
     ${ranges.map(([key, name, min, max]) => `<label>${name}<input type="range" name="${key}" min="${min}" max="${max}"><output></output></label>`).join('')}
-    <label>叠加色<input type="color" name="tint"><output></output></label>
+    <label>Warna Tambahan<input type="color" name="tint"><output></output></label>
     <p id="model-save" role="status"></p>
-    <div><button id="model-restore">恢复原值</button><button id="model-export">${icon('export')}导出参数</button></div>
+    <div><button id="model-restore">Kembalikan Nilai Awal</button><button id="model-export">${icon('export')}Ekspor Parameter</button></div>
   </section>`;
 }
 
 export function modelLibrary(models, itinerary, environment) {
-  const segments = new Map([['00', '公共模型'], ...itinerary.list.map((s) => [s.id, s.title])]);
+  const segments = new Map([['00', 'Model Umum'], ...itinerary.list.map((s) => [s.id, s.title])]);
   const trigger = document.createElement('button');
   trigger.id = 'open-models';
   trigger.className = 'glass';
-  trigger.title = '模型库 (B)';
-  trigger.setAttribute('aria-label', '模型库');
+  trigger.title = 'Pustaka Model (B)';
+  trigger.setAttribute('aria-label', 'Pustaka Model');
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.setAttribute('aria-controls', 'models');
-  trigger.innerHTML = icon('cube') + '<span>模型库</span>';
+  trigger.innerHTML = icon('cube') + '<span>Pustaka Model</span>';
   const dialog = document.createElement('dialog');
   dialog.id = 'models';
   dialog.setAttribute('aria-labelledby', 'library-heading');
@@ -137,9 +138,9 @@ export function modelLibrary(models, itinerary, environment) {
     );
     try {
       localStorage.setItem(storage, JSON.stringify(Object.fromEntries(settings)));
-      $('#model-save').textContent = settings.has(key()) ? '已存到本机 · 仅用于预览' : '已恢复原值';
+      $('#model-save').textContent = settings.has(key()) ? 'Tersimpan di perangkat ini · hanya untuk pratinjau' : 'Nilai awal dikembalikan';
     } catch {
-      $('#model-save').textContent = '本机存储不可用，可导出参数保留调整';
+      $('#model-save').textContent = 'Penyimpanan lokal tidak tersedia; ekspor parameter untuk menyimpan perubahan';
     }
     adjust();
   }
@@ -147,10 +148,10 @@ export function modelLibrary(models, itinerary, environment) {
     const chosen = part < 0 ? parts : [parts[part]];
     const { triangles, vertices, materials } = metrics(chosen);
     $('.model-stats').innerHTML = [
-      ['三角面', triangles],
-      ['顶点', vertices],
-      ['材质', materials],
-      ['实例', selected.versions[variant].count],
+      ['Segitiga', triangles],
+      ['Titik', vertices],
+      ['Material', materials],
+      ['Instans', selected.versions[variant].count],
     ]
       .map(([title, value]) => '<div><dt>' + title + '</dt><dd>' + amount(value) + '</dd></div>')
       .join('');
@@ -160,21 +161,21 @@ export function modelLibrary(models, itinerary, environment) {
   function showVersion() {
     const version = selected.versions[variant];
     draft = { ...defaults, ...settings.get(key()) };
-    $('#edit-name').textContent = selected.name + ' · ' + $('#model-version').selectedOptions[0].text;
+    $('#edit-name').textContent = label(selected.name) + ' · ' + $('#model-version').selectedOptions[0].text;
     $('#model-save').textContent = settings.has(key())
-      ? '已存到本机 · 仅用于预览'
-      : '调整整款造型 · 仅本机预览';
+      ? 'Tersimpan di perangkat ini · hanya untuk pratinjau'
+      : 'Menyesuaikan seluruh bentuk · pratinjau lokal saja';
     part = -1;
     try {
       parts = version.parts ?? version.generate();
       const select = $('#model-part');
       options(select, [
-        [-1, '完整模型'],
+        [-1, 'Model Lengkap'],
         ...(parts.length === 1
           ? []
           : parts.map((p, i) => [
               i,
-              (p.name || '部件') + ' ' + (i + 1) + ' · ' + amount(metrics([p]).triangles) + ' 面',
+              (label(p.name) || 'Bagian') + ' ' + (i + 1) + ' · ' + amount(metrics([p]).triangles) + ' sisi',
             ])),
       ]);
       select.disabled = parts.length <= 1;
@@ -182,7 +183,7 @@ export function modelLibrary(models, itinerary, environment) {
       $('#model-error').hidden = Boolean(viewer);
     } catch (error) {
       $('#model-error').hidden = false;
-      console.error('模型预览失败', selected.id, error);
+      console.error('Gagal pratinjau model', selected.id, error);
     }
   }
   function select(model, index = 0, reveal = true) {
@@ -199,13 +200,13 @@ export function modelLibrary(models, itinerary, environment) {
       segments.get(model.segment) +
       '  /  ' +
       model.category;
-    $('#model-title').textContent = model.name;
+    $('#model-title').textContent = label(model.name);
     $('.model-source code').textContent = model.source;
     options(
       $('#model-version'),
       model.versions.map((v, i) => [
         i,
-        (v.label || '造型') +
+        (v.label || 'Bentuk') +
           (model.versions.length > 1 ? '  ' + (i + 1) + '/' + model.versions.length : '  1/1'),
       ]),
     );
@@ -218,7 +219,7 @@ export function modelLibrary(models, itinerary, environment) {
     const segment = $('#model-segment').value,
       category = $('#model-category').value;
     filtered = models.filter((m) => {
-      const haystack = [m.name, m.keywords, m.segment, segments.get(m.segment), m.source, m.category]
+      const haystack = [label(m.name), m.name, m.keywords, m.segment, segments.get(m.segment), m.source, m.category]
         .join(' ')
         .toLowerCase();
       return (
@@ -233,7 +234,7 @@ export function modelLibrary(models, itinerary, environment) {
     $('.no-models').hidden = Boolean(filtered.length);
     list.hidden = !filtered.length;
     $('.model-desk').classList.toggle('no-results', !filtered.length);
-    $('#library-total').textContent = filtered.length + ' 项';
+    $('#library-total').textContent = filtered.length + ' model';
     viewer?.thumbnails(list.querySelectorAll('canvas'));
     for (const b of dialog.querySelectorAll<HTMLButtonElement>('.model-step button')) b.disabled = filtered.length < 2;
     if (filtered.length) {
@@ -252,21 +253,22 @@ export function modelLibrary(models, itinerary, environment) {
   function setup() {
     layout(dialog);
     options($('#model-segment'), [
-      ['', '全部路段'],
+      ['', 'Semua Rute'],
       ...[...segments].map(([id, title]) => [id, (id === '00' ? '' : id + ' ') + title]),
     ]);
     options($('#model-category'), [
-      ['', '全部类别'],
+      ['', 'Semua Kategori'],
       ...[...new Set(models.map((m) => m.category))].map((c) => [c, c]),
     ]);
     rows = new Map(
       models.map((model) => {
         const button = document.createElement('button');
         button.dataset.model = model.id;
+        button.title = label(model.name);
         button.innerHTML =
           '<canvas width="128" height="104" aria-hidden="true"></canvas><span><strong></strong><small></small></span><em></em>';
         button.querySelector<import('./viewer.ts').Thumbnail>('canvas').model = model;
-        button.querySelector('strong').textContent = model.name;
+        button.querySelector('strong').textContent = label(model.name);
         button.querySelector('small').textContent = segments.get(model.segment) + ' · ' + model.category;
         button.querySelector('em').textContent = model.versions.length > 1 ? '×' + model.versions.length : '';
         button.classList.toggle(

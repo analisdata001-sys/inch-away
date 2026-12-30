@@ -37,7 +37,7 @@ import { cinema } from '../segment-02/src/cinema.ts';
 import { orbitCamera } from '../segment-02/src/orbit.ts';
 
 async function init() {
-  const { scene, camera, renderer, el, capture, handheld, maps, mount } = await runtime('一寸远方');
+  const { scene, camera, renderer, el, capture, handheld, maps, mount } = await runtime('Inch Away');
   const review = !capture && !__LANDSCAPE__ && !__FOURTH__ && !__FIFTH__;
   collectParts(review);
   const sun = sunlight(scene, renderer, capture, handheld);

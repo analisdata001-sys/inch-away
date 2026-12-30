@@ -12,7 +12,7 @@ export async function runtime(title: string) {
   const el = renderer.domElement;
   const capture = location.search.includes('capture');
   const handheld = matchMedia('(pointer:coarse)').matches;
-  el.setAttribute('aria-label', title + '。按 W、A、S、D 或方向键驾驶，空格刹车，拖动查看风景。');
+  el.setAttribute('aria-label', title + '. Gunakan W, A, S, D atau tombol panah untuk mengemudi, spasi untuk rem, seret layar untuk melihat pemandangan.');
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -55,6 +55,6 @@ export async function runtime(title: string) {
 }
 
 export function loadFailed(error: unknown) {
-  document.querySelector('#loading').textContent = '载入失败，请使用支持 WebGL 2 的浏览器';
+  document.querySelector('#loading').textContent = 'Gagal memuat. Gunakan browser yang mendukung WebGL 2.';
   console.error(error);
 }
