@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id"><head><link rel="icon" href="data:,">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Inch Away · Perjalanan Tanpa Henti</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}[hidden]{display:none!important}body{color:#fff8e8;-webkit-user-select:none;user-select:none;overscroll-behavior:none;background:#1b2833;place-items:center;height:100dvh;font:15px system-ui;display:grid;overflow:hidden}canvas{touch-action:none;cursor:grab;position:absolute;inset:0}canvas:active{cursor:grabbing}#hud{z-index:1;pointer-events:none;--edge:clamp(14px,2.25vw,32px);position:fixed;inset:0}.glass,.controls,.cluster,button{align-items:center;display:flex}.glass{-webkit-backdrop-filter:blur(15px);background:#18212894;border:1px solid #fff0cc38;border-radius:32px;box-shadow:0 2px 12px #0f1b2428}button{cursor:pointer;letter-spacing:.04em;height:42px;color:inherit;pointer-events:auto;touch-action:none;background:0 0;border:none;border-radius:32px;justify-content:center;gap:8px;padding:0 16px;font:500 14px system-ui}button:focus-visible{outline-offset:3px;outline:2px solid #fff}button:active,.held{background:#fff3cf36}svg{fill:none;stroke:currentColor;stroke-width:1.65px;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}#notice{left:50%;bottom:max(6vh,env(safe-area-inset-bottom));opacity:0;letter-spacing:.04em;white-space:nowrap;padding:10px 18px;font-size:13px;transition:opacity .5s;position:absolute;transform:translate(-50%)}.controls{inset:auto max(var(--edge),env(safe-area-inset-right)) max(5vh,env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));justify-content:space-between;position:absolute}.cluster{gap:8px}.cluster button{border-radius:50%;width:clamp(54px,7vw,68px);height:clamp(54px,7vw,68px);padding:0}.cluster button svg{width:25px;height:25px}#steer{color:#ffda75;flex-direction:column;gap:0;font-size:11px}@media (width<=350px){.cluster button{width:48px;height:48px}.cluster{gap:5px}}.cluster button.held{color:#332511;background:#ffcf60}@media (width<=1000px),(pointer:coarse){#notice{bottom:calc(max(5vh,env(safe-area-inset-bottom)) + 79px);padding:9px 12px;font-size:12px}}@media (width<=440px){button{font-size:13px}}@media (hover:hover){button:hover{filter:brightness(1.12)}}#next{left:50%;bottom:calc(max(5vh,env(safe-area-inset-bottom)) + 50px);color:#382506;white-space:nowrap;background:#ffcf60;font-weight:600;position:absolute;transform:translate(-50%)}@media (width<=1000px),(pointer:coarse){#next{bottom:calc(max(5vh,env(safe-area-inset-bottom)) + 124px)}}</style><!-- The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+  <script type="module" crossorigin src="./assets/index-Du5trXOn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DpL1PFNY.css">
+</head>
+<body>
+<div id="loading">Memuat Inch Away…</div>
+<div id="hud" hidden>
+  <button id="next" hidden>Menyeberangi Celah Badai Salju →</button>
+  <div id="notice" class="glass" role="status"></div>
+  <div class="controls">
+    <div class="cluster">
+      <button class="glass" data-action="left" aria-label="Belok kiri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke-width="2.5"/></svg></button>
+      <button id="steer" class="glass" title="Luruskan roda depan (C)" aria-label="Luruskan roda depan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.1"/><path d="M3 10q4-2.1 9-2.1T21 10M3 12q7 0 7 9m11-9q-7 0-7 9"/></svg><span>0°</span></button>
+      <button class="glass" data-action="right" aria-label="Belok kanan"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="2.5"/></svg></button>
+    </div>
+    <div class="cluster">
+      <button class="glass" data-action="reverse">Rem / Mundur</button>
+      <button class="glass" data-action="gas">Gas</button>
+    </div>
+  </div>
+</div>
+<!-- 由 Vite 将入口放入连续版的驾驶界面，和离线版共用 HTML 模板。 -->
+</body></html>
